@@ -1,0 +1,57 @@
+{
+ "device": "Windows AMD64, Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+ "python": "3.12.10",
+ "onnxruntime": "1.32.0",
+ "cores": 16,
+ "photos": 300,
+ "start_temperature": null,
+ "models": [
+  {
+   "model": "student",
+   "threads": 1,
+   "median_ms": 1.5031499788165092,
+   "p95_ms": 1.7671000678092241,
+   "file_mb": 1.836032,
+   "accuracy": 0.8966666666666666
+  },
+  {
+   "model": "dense",
+   "threads": 1,
+   "median_ms": 1.0908999829553068,
+   "p95_ms": 1.242015021853149,
+   "file_mb": 0.601492,
+   "accuracy": 0.8833333333333333
+  },
+  {
+   "model": "teacher",
+   "threads": 1,
+   "median_ms": 4.7373499837704,
+   "p95_ms": 5.057604977628216,
+   "file_mb": 4.690923,
+   "accuracy": 0.9366666666666666
+  },
+  {
+   "model": "student",
+   "threads": 4,
+   "median_ms": 1.358899986371398,
+   "p95_ms": 1.6930049576330923,
+   "file_mb": 1.836032
+  },
+  {
+   "model": "dense",
+   "threads": 4,
+   "median_ms": 0.7874999428167939,
+   "p95_ms": 0.9580199606716631,
+   "file_mb": 0.601492
+  },
+  {
+   "model": "teacher",
+   "threads": 4,
+   "median_ms": 2.5701000122353435,
+   "p95_ms": 3.250620065955445,
+   "file_mb": 4.690923
+  }
+ ],
+ "end_temperature": null,
+ "memory_mb": null
+}

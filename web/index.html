@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ఆకు: tomato leaf check</title>
+<meta name="description" content="Checks a tomato leaf photo for nine diseases on the phone itself, without uploading it.">
+<meta name="theme-color" content="#1c4a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#check" lang="te">ఆకు</a>
+  <nav>
+    <a href="#check" data-t="navCheck"></a>
+    <a href="#speed" data-t="navSpeed"></a>
+    <a href="#project" data-t="navProject"></a>
+  </nav>
+  <button id="lang" type="button"></button>
+</header>
+
+<main>
+<section id="check" class="check">
+  <div class="left">
+    <div class="photo" id="photo">
+      <canvas id="view" width="720" height="720" role="img"></canvas>
+      <p id="wait" class="wait" data-t="loading"></p>
+    </div>
+    <div class="views" role="radiogroup" id="views">
+      <button type="button" role="radio" data-view="photo" data-t="viewPhoto"></button>
+      <button type="button" role="radio" data-view="attention" data-t="viewAttention"></button>
+      <button type="button" role="radio" data-view="cam" data-t="viewCam"></button>
+      <button type="button" role="radio" data-view="experts" data-t="viewExperts"></button>
+    </div>
+    <div id="explain" class="explain"></div>
+  </div>
+
+  <div class="right">
+    <div class="take">
+      <label class="primary"><input id="camera" type="file" accept="image/*" capture="environment"><span data-t="take"></span></label>
+      <label class="second"><input id="gallery" type="file" accept="image/*"><span data-t="pick"></span></label>
+      <p class="tip" data-t="tip"></p>
+    </div>
+    <div id="result" class="result" aria-live="polite"></div>
+    <h2 class="small" data-t="samples"></h2>
+    <div id="samples" class="samples"></div>
+  </div>
+</section>
+
+<section id="speed" class="text" hidden>
+  <h1 data-t="speedTitle"></h1>
+  <p data-t="speedIntro"></p>
+  <button id="run" class="primary" type="button" data-t="speedRun"></button>
+  <p id="speed-note" aria-live="polite"></p>
+  <div id="speed-out" class="scroll"></div>
+  <button id="copy" class="second" type="button" data-t="speedCopy" hidden></button>
+</section>
+
+<section id="project" class="text" hidden>
+  <h1 data-t="projectTitle"></h1>
+  <div id="project-out"></div>
+</section>
+</main>
+
+<script src="vendor/ort.wasm.min.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

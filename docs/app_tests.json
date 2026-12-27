@@ -1,0 +1,62 @@
+[
+ [
+  "Pick a stored test image",
+  "The answer, true label and route map appear",
+  "Pass"
+ ],
+ [
+  "Draw a 7 with the mouse",
+  "The student and the teacher read 7",
+  "Pass"
+ ],
+ [
+  "Point at one patch",
+  "Only its route stays bright and its weights appear",
+  "Pass"
+ ],
+ [
+  "Choose 2 experts per patch",
+  "Two lines leave every patch and the costs rise",
+  "Pass"
+ ],
+ [
+  "Show the teacher's routes",
+  "The map shows the teacher's favourite experts",
+  "Pass"
+ ],
+ [
+  "Clear the pad",
+  "The map empties and shows an instruction",
+  "Pass"
+ ],
+ [
+  "Train with the teacher, then with labels only",
+  "Both lines are drawn and both scores listed",
+  "Pass"
+ ],
+ [
+  "Start a second run while one is training",
+  "The request is refused with an explanation",
+  "Pass"
+ ],
+ [
+  "Stop a run early",
+  "Training ends and the best version is scored",
+  "Pass"
+ ],
+ [
+  "Send an empty drawing, a wrong size, a wrong value or plain text",
+  "Each is refused with a message, server keeps running",
+  "Pass"
+ ],
+ [
+  "Stop the server and use the page",
+  "The page explains how to start the server",
+  "Pass"
+ ],
+ [
+  "Open every page at phone width (375 pixels)",
+  "Nothing spills sideways",
+  "Pass"
+ ]
+]

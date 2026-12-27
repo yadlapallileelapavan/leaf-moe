@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert routes: sparse MoE by distillation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230072CE'/><text x='16' y='23' font-size='19' font-family='Bahnschrift,Arial' text-anchor='middle' fill='white'>A</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="board">
+  <h1>Expert routes</h1>
+  <p>A small sparse model learns its answers and its routing from a large teacher</p>
+  <nav aria-label="Pages">
+    <a href="#route">Route a digit</a>
+    <a href="#train">Train a student</a>
+    <a href="#results">Results</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main>
+<section id="route" class="page route">
+  <div class="rail">
+    <h2>Draw a digit</h2>
+    <canvas id="pad" width="256" height="256" aria-label="Drawing pad. Use a mouse or finger, or pick a test image below."></canvas>
+    <div class="row"><button id="clear" type="button">Clear the pad</button></div>
+    <h3>Or pick an unseen test image</h3>
+    <div id="samples" class="samples"></div>
+  </div>
+
+  <div class="map-zone">
+    <div class="map-head">
+      <div>
+        <h2 id="map-title">Where each patch went</h2>
+        <p id="map-note"></p>
+      </div>
+      <div class="controls">
+        <fieldset class="seg"><legend>Show routes of</legend>
+          <label><input type="radio" name="who" value="student" checked><span>Student</span></label>
+          <label><input type="radio" name="who" value="teacher"><span>Teacher</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Experts per patch</legend>
+          <label><input type="radio" name="k" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="k" value="2"><span>2</span></label>
+          <label><input type="radio" name="k" value="3"><span>3</span></label>
+          <label><input type="radio" name="k" value="4"><span>4</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="map-scroll"><svg id="map" viewBox="0 0 900 560" role="group" aria-label="Map of patches routed to experts"></svg></div>
+    <div id="inspect" class="inspect" aria-live="polite"></div>
+  </div>
+
+  <div class="rail">
+    <h2 class="verdict">Student reads <output id="answer">–</output></h2>
+    <p id="agree"></p>
+    <div id="bars"></div>
+    <label class="slider">Teacher temperature <output id="temp-out">4</output>
+      <input id="temp" type="range" min="1" max="12" step="0.5" value="4"></label>
+    <p class="hint">A higher temperature spreads the teacher's answer over similar digits. The student is trained on that softened answer.</p>
+    <dl id="cost" class="cost"></dl>
+  </div>
+</section>
+
+<section id="train" class="page split" hidden>
+  <form id="train-form" class="rail">
+    <h2>Train a new student</h2>
+    <fieldset class="seg"><legend>Learns from</legend>
+      <label><input type="radio" name="distil" value="1" checked><span>Teacher and labels</span></label>
+      <label><input type="radio" name="distil" value="0"><span>Labels only</span></label>
+    </fieldset>
+    <label class="slider">Epochs <output></output><input name="epochs" type="range" min="3" max="80" value="20"></label>
+    <label class="slider">Experts per patch <output></output><input name="top_k" type="range" min="1" max="4" value="1"></label>
+    <label class="slider">Share of labels used <output></output><input name="label_frac" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+    <div id="kd-only">
+      <label class="slider">Temperature <output></output><input name="temperature" type="range" min="1" max="12" step="0.5" value="4"></label>
+      <label class="slider">Weight of the teacher's answers <output></output><input name="alpha" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <label class="slider">Weight of the teacher's routing <output></output><input name="route" type="range" min="0" max="2" step="0.1" value="0.5"></label>
+    </div>
+    <div class="row"><button id="train-go" class="primary">Train the student</button><button id="train-stop" type="button" hidden>Stop training</button></div>
+    <p id="train-msg" role="status"></p>
+  </form>
+  <div class="wide-zone">
+    <h2>Validation accuracy after each epoch</h2>
+    <div id="train-chart" class="chart"></div>
+    <h3>Runs in this session</h3>
+    <div class="scroll"><table id="runs"><thead><tr><th>Run</th><th>Learned from</th><th>Labels</th><th>Experts per patch</th><th>Epochs</th><th>Test accuracy</th></tr></thead><tbody></tbody></table></div>
+    <p id="runs-empty">No runs yet. Train one student with the teacher and one with labels only, then compare the two lines.</p>
+  </div>
+</section>
+
+<section id="results" class="page doc" hidden></section>
+
+<section id="how" class="page doc" hidden>
+  <h2>From a drawing to an answer</h2>
+  <figure><img src="/static/architecture.svg" alt="Architecture: the same image patches go through a wide teacher with all experts on and a narrow student with one expert on per patch. The student is trained on labels, the teacher's softened answers and the teacher's routing."></figure>
+  <ol class="steps">
+    <li><h3>Cut the image into patches</h3><p>An 8 by 8 image becomes sixteen 2 by 2 patches. Each patch is turned into a vector, called a token, and gets a position marker.</p></li>
+    <li><h3>Let the patches talk</h3><p>Self-attention lets every token read the others, so a token knows which stroke it belongs to before it is routed.</p></li>
+    <li><h3>Route every patch</h3><p>A small router scores the four experts for each token. The teacher uses all four. The student keeps only the best one and skips the rest.</p></li>
+    <li><h3>Copy the teacher's answers</h3><p>The teacher's softened probabilities show which digits look alike. The student matches them as well as the true label.</p></li>
+    <li><h3>Copy the teacher's routing</h3><p>The student's router is also trained to prefer the expert the teacher prefers for the same patch. Each student layer follows the teacher layer at the same depth.</p></li>
+    <li><h3>Keep the load even</h3><p>A balance loss stops the router from sending every patch to one expert and leaving the others untrained.</p></li>
+  </ol>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+ {
+  "file": "2.jpg",
+  "label": 2,
+  "source": "Tomato___Late_blight/9f79bf03-7797-491c-98c8-e7fd2c49f435___RS_Late.B 5520.JPG"
+ },
+ {
+  "file": "7.jpg",
+  "label": 7,
+  "source": "Tomato___Tomato_Yellow_Leaf_Curl_Virus/6d391c92-65ca-4c4b-bebe-074b4132e0df___UF.GRC_YLCV_Lab 08521.JPG"
+ },
+ {
+  "file": "0.jpg",
+  "label": 0,
+  "source": "Tomato___Bacterial_spot/5b2bff7b-208c-4ec6-adfd-b60b081916c1___GCREC_Bact.Sp 5955.JPG"
+ },
+ {
+  "file": "9.jpg",
+  "label": 9,
+  "source": "Tomato___healthy/6456344c-0dca-4ea8-8ad9-7f2809182e73___RS_HL 9832.JPG"
+ },
+ {
+  "file": "5.jpg",
+  "label": 5,
+  "source": "Tomato___Spider_mites Two-spotted_spider_mite/129160ba-d6f0-434c-b399-735d61a39a16___Com.G_SpM_FL 8628.JPG"
+ },
+ {
+  "file": "3.jpg",
+  "label": 3,
+  "source": "Tomato___Leaf_Mold/600a933c-9490-4ae7-b7e7-5177992b9bb8___Crnl_L.Mold 8633.JPG"
+ },
+ {
+  "file": "1.jpg",
+  "label": 1,
+  "source": "Tomato___Early_blight/dc64e0f0-9f55-4341-b256-649bebd6ca75___RS_Erly.B 7785.JPG"
+ },
+ {
+  "file": "4.jpg",
+  "label": 4,
+  "source": "Tomato___Septoria_leaf_spot/d3386545-c374-4a84-ac9d-09b4308d48af___Matt.S_CG 7503.JPG"
+ },
+ {
+  "file": "6.jpg",
+  "label": 6,
+  "source": "Tomato___Target_Spot/a873d860-abf2-4cce-8661-034d87ca61af___Com.G_TgS_FL 0964.JPG"
+ },
+ {
+  "file": "8.jpg",
+  "label": 8,
+  "source": "Tomato___Tomato_mosaic_virus/3a99961c-cc66-44a9-b2c7-4d5a0714e839___PSU_CG 2162.JPG"
+ }
+]

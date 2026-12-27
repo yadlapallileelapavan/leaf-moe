@@ -1,0 +1,136 @@
+{
+ "photos": 1273,
+ "mask_overlap_median": 0.9547343850135803,
+ "models": {
+  "dense_small_0": {
+   "cam_on_leaf": 0.3708430826663971,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.40310782194137573,
+   "fall_cam": 0.11153043061494827,
+   "fall_attention": 0.385154664516449,
+   "fall_random": 0.14884863793849945,
+   "attention_on_leaf": 0.5632867217063904,
+   "attention_peak_on_leaf": 0.9110369086265564
+  },
+  "dense_small_1": {
+   "cam_on_leaf": 0.36881983280181885,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.4415750205516815,
+   "fall_cam": 0.08029841631650925,
+   "fall_attention": 0.4151082932949066,
+   "fall_random": 0.12376920133829117,
+   "attention_on_leaf": 0.5673609972000122,
+   "attention_peak_on_leaf": 0.9083611369132996
+  },
+  "dense_small_2": {
+   "cam_on_leaf": 0.3704621493816376,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.46017035841941833,
+   "fall_cam": 0.078276127576828,
+   "fall_attention": 0.38093048334121704,
+   "fall_random": 0.11325644701719284,
+   "attention_on_leaf": 0.5565611124038696,
+   "attention_peak_on_leaf": 0.8732693195343018
+  },
+  "moe_0": {
+   "cam_on_leaf": 0.36630120873451233,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.5062966346740723,
+   "fall_cam": 0.10069447755813599,
+   "fall_attention": 0.38913804292678833,
+   "fall_random": 0.13444510102272034,
+   "attention_on_leaf": 0.5450173020362854,
+   "attention_peak_on_leaf": 0.8915087580680847
+  },
+  "moe_1": {
+   "cam_on_leaf": 0.375169575214386,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.5028230547904968,
+   "fall_cam": 0.18278716504573822,
+   "fall_attention": 0.4536653459072113,
+   "fall_random": 0.1487850844860077,
+   "attention_on_leaf": 0.5721510052680969,
+   "attention_peak_on_leaf": 0.9008738994598389
+  },
+  "moe_2": {
+   "cam_on_leaf": 0.3705365061759949,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.47545167803764343,
+   "fall_cam": 0.12298297137022018,
+   "fall_attention": 0.38599222898483276,
+   "fall_random": 0.11506761610507965,
+   "attention_on_leaf": 0.5399253368377686,
+   "attention_peak_on_leaf": 0.9127184748649597
+  },
+  "moe_full_0": {
+   "cam_on_leaf": 0.39343544840812683,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.695699155330658,
+   "fall_cam": 0.28803256154060364,
+   "fall_attention": 0.4917875826358795,
+   "fall_random": 0.1462397277355194,
+   "attention_on_leaf": 0.5706925392150879,
+   "attention_peak_on_leaf": 0.9450363516807556
+  },
+  "moe_full_1": {
+   "cam_on_leaf": 0.39299431443214417,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6939684748649597,
+   "fall_cam": 0.263847291469574,
+   "fall_attention": 0.4621112048625946,
+   "fall_random": 0.12849557399749756,
+   "attention_on_leaf": 0.5851628184318542,
+   "attention_peak_on_leaf": 0.9403107762336731
+  },
+  "moe_full_2": {
+   "cam_on_leaf": 0.3924759328365326,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6962268948554993,
+   "fall_cam": 0.245021253824234,
+   "fall_attention": 0.4405214488506317,
+   "fall_random": 0.10269536823034286,
+   "attention_on_leaf": 0.5685592293739319,
+   "attention_peak_on_leaf": 0.9409981369972229
+  },
+  "moe_kd_0": {
+   "cam_on_leaf": 0.38072118163108826,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6508738994598389,
+   "fall_cam": 0.17532820999622345,
+   "fall_attention": 0.44020387530326843,
+   "fall_random": 0.14842592179775238,
+   "attention_on_leaf": 0.5466533899307251,
+   "attention_peak_on_leaf": 0.9145596027374268
+  },
+  "moe_kd_1": {
+   "cam_on_leaf": 0.3803682029247284,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6718258857727051,
+   "fall_cam": 0.20397520065307617,
+   "fall_attention": 0.46929875016212463,
+   "fall_random": 0.1414736807346344,
+   "attention_on_leaf": 0.5516675114631653,
+   "attention_peak_on_leaf": 0.9455273151397705
+  },
+  "moe_kd_2": {
+   "cam_on_leaf": 0.38223931193351746,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6425765752792358,
+   "fall_cam": 0.16324473917484283,
+   "fall_attention": 0.42319589853286743,
+   "fall_random": 0.10355925559997559,
+   "attention_on_leaf": 0.555626392364502,
+   "attention_peak_on_leaf": 0.8984804749488831
+  },
+  "teacher": {
+   "cam_on_leaf": 0.3856966495513916,
+   "leaf_area": 0.38986775279045105,
+   "peak_on_leaf": 0.6161012649536133,
+   "fall_cam": 0.26774975657463074,
+   "fall_attention": 0.36573171615600586,
+   "fall_random": 0.1431684046983719,
+   "attention_on_leaf": 0.5212041735649109,
+   "attention_peak_on_leaf": 0.8785595297813416
+  }
+ }
+}

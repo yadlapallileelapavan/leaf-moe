@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.claude/
+data/
+results/leaf_jobs/
+results/app_check/
+checkpoints/leaf/few_*
+*.log
+# the report, the slides and the scripts that build them still cover only the digits study; add them when they are updated
+docs/Project_*
+docs/build_*.py
+docs/report_*.py
+docs/finish_report.ps1

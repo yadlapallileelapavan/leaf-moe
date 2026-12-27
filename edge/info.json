@@ -1,0 +1,30 @@
+{
+ "classes": [
+  "Bacterial spot",
+  "Early blight",
+  "Late blight",
+  "Leaf mould",
+  "Septoria leaf spot",
+  "Spider mites",
+  "Target spot",
+  "Yellow leaf curl virus",
+  "Mosaic virus",
+  "Healthy"
+ ],
+ "size": 96,
+ "grid": 12,
+ "model": "moe_full_0",
+ "dim": 64,
+ "depth": 3,
+ "heads": 4,
+ "hidden": 128,
+ "experts": 4,
+ "top_k": 1,
+ "refine": 1,
+ "params": 290890,
+ "active_params": 141706,
+ "macs": 30883456,
+ "sure_min": 0.9,
+ "leaf_colour": 0.12,
+ "leaf_min": 0.003
+}

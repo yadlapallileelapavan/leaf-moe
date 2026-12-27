@@ -1,0 +1,13 @@
+torch>=2.2
+numpy
+scikit-learn
+matplotlib
+fastapi
+uvicorn
+python-docx
+python-pptx
+httpx
+pytest
+onnx>=1.16
+onnxruntime>=1.17
+pillow
