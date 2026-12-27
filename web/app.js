@@ -136,6 +136,8 @@ function explain() {
   const box = $("#explain");
   box.replaceChildren();
   $("#views").querySelectorAll("button").forEach((b) => { b.setAttribute("aria-checked", b.dataset.view === state.view); b.tabIndex = b.dataset.view === state.view ? 0 : -1; });
+  $("#how").hidden = !state.out || !!state.message;
+  $("#sample-tag").hidden = !state.out || state.truth === null || (state.view === "experts" && !state.message);   // it would cover patches
   if (!state.out || state.message) return;
   const name = disease(state.out.order[0])[0];
   box.append(el("p", { textContent: { photo: t().notePhoto, cam: t().noteCam(name), attention: t().noteAttention, experts: t().noteExperts }[state.view] }));
@@ -160,8 +162,11 @@ function result() {
   if (state.message) { box.append(el("h1", { textContent: t()[state.message + "Title"] || "" }), el("p", { textContent: t()[state.message] })); }
   if (!o) return;
   if (!state.message) {
-    const [name, signs, todo] = disease(o.order[0]);
-    const dl = el("dl", {}, el("dt", { textContent: t().signs }), el("dd", { textContent: signs }), el("dt", { textContent: t().todo }), el("dd", { textContent: o.order[0] === 9 ? todo : `${todo} ${t().officer}` }));
+    const [name, signs, steps, note] = disease(o.order[0]), todo = el("dd");
+    if (note) todo.append(el("p", { textContent: note }));
+    todo.append(steps.length > 1 ? el("ol", {}, ...steps.map((s) => el("li", { textContent: s }))) : el("p", { textContent: steps[0] }));
+    if (o.order[0] !== 9) todo.append(el("p", { className: "officer", textContent: t().officer }));
+    const dl = el("dl", {}, el("dt", { textContent: t().todo }), todo, el("dt", { textContent: t().signs }), el("dd", { textContent: signs }));
     box.append(el("h1", { textContent: name }), el("p", { className: "sure", textContent: t().sure(pct(o.probs[o.order[0]])) }), dl);
   } else if (state.message === "unsure") {
     box.append(el("p", { className: "other", textContent: `${t().maybe}: ${o.order.slice(0, 2).map((i) => `${disease(i)[0]} (${pct(o.probs[i])}%)`).join(", ")}` }));
@@ -171,6 +176,18 @@ function result() {
 }
 
 const show = () => { draw(); explain(); result(); };
+
+/** On a phone the maps are folded away. While they are open, the photo stays at the top of the screen. */
+function unfold(open) {
+  $("#check").classList.toggle("open", open);
+  $("#how-open").setAttribute("aria-expanded", open);
+}
+
+/** Show a new answer from the top: photo first, then the name. */
+function toAnswer() {
+  unfold(false);
+  if ($("#photo").getBoundingClientRect().top < 0) scrollTo(0, 0);
+}
 
 let ticket = 0;
 async function check(source, w, h, truth = null) {
@@ -198,8 +215,8 @@ async function fromFile(input) {
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
     await check(bmp, bmp.width, bmp.height);
-    $("#photo").scrollIntoView({ block: "nearest" });
-  } catch { Object.assign(state, { out: null, message: "badPhoto" }); show(); }
+    toAnswer();
+  } catch { Object.assign(state, { out: null, truth: null, message: "badPhoto" }); show(); toAnswer(); }
 }
 
 // ----------------------------------------------------------------- speed page
@@ -271,6 +288,7 @@ function sampleButton(s) {
     document.querySelectorAll("#samples button").forEach((o) => o.setAttribute("aria-pressed", o === b));
     try { await img.decode(); } catch { return; }
     await check(img, img.naturalWidth, img.naturalHeight, s.label);
+    toAnswer();
   } }, img);
   img.onerror = () => b.remove();
   b.dataset.label = s.label;
@@ -284,6 +302,11 @@ async function start() {
   $("#lang").onclick = () => { state.lang = state.lang === "te" ? "en" : "te"; store.set("lang", state.lang); translate(); };
   $("#camera").onchange = (e) => fromFile(e.target);
   $("#gallery").onchange = (e) => fromFile(e.target);
+  $("#how-open").onclick = () => {
+    const open = $("#how-open").getAttribute("aria-expanded") !== "true";
+    unfold(open);
+    if (open) $("#how").scrollIntoView({ block: "start" });
+  };
   $("#run").onclick = measure;
   $("#copy").onclick = async () => {
     const lines = [agent(), ...speedRows.map((r) => `${TEXT.en.names[r.key]}: median ${r.p50.toFixed(2)} ms, p95 ${r.p95.toFixed(2)} ms, ${r.mb.toFixed(2)} MB`)].join("\n");

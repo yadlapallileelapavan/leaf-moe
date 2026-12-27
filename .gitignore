@@ -4,6 +4,7 @@ __pycache__/
 data/
 results/leaf_jobs/
 results/app_check/
+results/app_check_online/
 checkpoints/leaf/few_*
 *.log
 # the report, the slides and the scripts that build them still cover only the digits study; add them when they are updated

@@ -1,12 +1,13 @@
 // Opens the phone app in a real browser (Edge or Chrome), uses it, and saves screenshots.
-//     node tests/app_check.mjs [folder of the app] [folder for screenshots]
+//     node tests/app_check.mjs [folder of the app, or the address of the online app] [folder for screenshots]
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
 
-const root = resolve(process.argv[2] || "web"), shots = resolve(process.argv[3] || "results/app_check");
+const live = /^https?:/.test(process.argv[2] || "") ? process.argv[2].replace(/\/*$/, "/") : null;
+const root = resolve(live ? "web" : process.argv[2] || "web"), shots = resolve(process.argv[3] || (live ? "results/app_check_online" : "results/app_check"));
 const browser = [process.env.BROWSER_PATH, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/usr/bin/google-chrome", "/usr/bin/chromium"].find((p) => p && existsSync(p));
 if (!browser) throw new Error("No Edge or Chrome found. Set BROWSER_PATH.");
@@ -20,7 +21,7 @@ const server = createServer((q, r) => {
   r.writeHead(200, { "content-type": types[extname(f)] || "application/octet-stream", "cache-control": "no-store" }).end(readFileSync(f));
 });
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-const site = `http://127.0.0.1:${server.address().port}/`;
+const site = live || `http://127.0.0.1:${server.address().port}/`;
 
 const profile = mkdtempSync(join(tmpdir(), "leafcheck-"));
 const app = spawn(browser, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
@@ -63,6 +64,12 @@ try {
   ok("model loads and answers", await until("typeof state !== 'undefined' && !!state.out && document.querySelector('#wait').hidden"), await run("state.out ? state.out.ms.toFixed(1) + ' ms' : document.querySelector('#wait').textContent"));
   ok("starts in Telugu", (await run("document.documentElement.lang")) === "te");
   ok("ten sample photos", (await run("document.querySelectorAll('#samples button').length")) === 10);
+  await sleep(500); await shot("phone-te-answer"); await shot("phone-te-full", true);
+  const seen = (q) => run(`(() => { const r = document.querySelector('${q}').getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= document.querySelector('.take').getBoundingClientRect().top; })()`);
+  ok("the answer and first step show without scrolling", (await seen("#result h1")) && (await seen("#result li")));
+  ok("a sample is labelled as one", await seen("#sample-tag"));
+  await run("document.querySelector('#how-open').click()"); await sleep(100);
+  ok("the photo stays in view above the maps", (await seen("#photo")) && (await seen("#views")) && (await seen("#explain p")));
   for (const v of ["cam", "experts", "attention", "photo"]) { await view(v); await sleep(250); await shot("phone-te-" + v); }
   await view("experts");
   await run("(() => { const c = document.querySelector('#view'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', {clientX: r.left + r.width * 0.54, clientY: r.top + r.height * 0.54, bubbles: true})); document.querySelectorAll('.layers button')[2].click(); })()");
@@ -87,6 +94,7 @@ try {
   await send("DOM.setFileInputFiles", { nodeId: node.result.nodeId, files: [join(root, "samples", list[0].file)] });
   await until("state.truth === null");
   const after = await run("state.out.probs");
+  ok("own photo is not labelled as a sample", !(await seen("#sample-tag")) && (await seen("#result h1")));
   ok("own photo gives the same answer as the sample", Math.max(...before.map((v, i) => Math.abs(v - after[i]))) < 0.02);
   const bad = join(profile, "bad.jpg");
   writeFileSync(bad, "not a photo");
@@ -108,6 +116,19 @@ try {
   await until("navigator.serviceWorker.controller !== null || navigator.serviceWorker.ready.then(() => true)", 20000);
   await sleep(500);
   server.close(); server.closeAllConnections();
+  if (live) {                                    // the online server cannot be stopped, so cut the page and its service worker off
+    const offline = { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 };
+    await send("Network.emulateNetworkConditions", offline);
+    const worker = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "service_worker");
+    if (!worker) throw new Error("no service worker");
+    const w = new WebSocket(worker.webSocketDebuggerUrl);
+    await new Promise((done, no) => { w.onopen = done; w.onerror = no; });
+    for (const [i, m] of [["Network.enable", {}], ["Network.emulateNetworkConditions", offline]].entries()) {
+      const answer = new Promise((done) => { w.onmessage = (e) => { if (JSON.parse(e.data).id === i + 1) done(); }; });
+      w.send(JSON.stringify({ id: i + 1, method: m[0], params: m[1] })); await answer;
+    }
+    ok("the network really is off", await run("fetch('model/info.json?x=' + Date.now()).then(() => false, () => true)"));
+  }
   await run("window.__old = true");
   await send("Page.reload");
   ok("works again with the server switched off", await until("typeof state !== 'undefined' && !window.__old && !!state.out", 20000));
