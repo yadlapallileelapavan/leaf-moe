@@ -1,4 +1,4 @@
-# Putting the leaf app to use
+# Putting LeafScope to use
 
 ## 1. On this computer
 Double-click `run_leaf_app.bat`. The app opens at http://localhost:8058.

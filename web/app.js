@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const EXPERTS = "ABCD", COLOURS = ["#1b5fc4", "#f2b600", "#b8256f", "#6fd0c4"];
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-const state = { lang: store.get("lang") || "te", view: "attention", layer: 0, cell: null, photo: null, truth: null, out: null, message: null };
+const state = { lang: store.get("lang") || "te", view: "attention", layer: 0, cell: null, photo: null, truth: null, out: null, message: null, slide: 1 };
 const t = () => TEXT[state.lang];
 const disease = (i) => DISEASES[i][state.lang];
 let info, model, results;
@@ -61,6 +61,50 @@ function light() {
 const gate = (layer, cell, e) => state.out.gates[(layer * info.grid ** 2 + cell) * info.experts + e];
 const expertOf = (layer, cell) => [0, 1, 2, 3].reduce((b, e) => (gate(layer, cell, e) > gate(layer, cell, b) ? e : b), 0);
 
+/** Middle of the 2 x 2 patches that got the most attention, 0..1 from the top left. The lens shows about that much. */
+function spot() {
+  const G = info.grid, a = state.out.attention;
+  let best = -1, at = [0.5, 0.5];
+  for (let r = 0; r < G - 1; r++) for (let q = 0; q < G - 1; q++) {
+    const i = r * G + q, sum = a[i] + a[i + 1] + a[i + G] + a[i + G + 1];
+    if (sum > best) { best = sum; at = [(q + 1) / G, (r + 1) / G]; }
+  }
+  return at;
+}
+
+/** A hand lens over that spot: the same photo, twice as large. */
+function lens(g, S) {
+  const R = 0.17 * S, half = R / 2, edge = 14, k = state.photo.width / S, near = (v, m) => Math.min(S - m, Math.max(m, v));
+  const [x, y] = spot().map((v) => S * (0.5 + (v - 0.5) * state.slide));
+  const cx = near(x, R + edge), cy = near(y, R + edge), sx = near(x, half), sy = near(y, half);
+  const ring = () => { g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); };
+  g.save();
+  g.shadowColor = "rgb(0 0 0 / .5)"; g.shadowBlur = 24; g.shadowOffsetY = 8;
+  ring(); g.fillStyle = "#1b221d"; g.fill();
+  g.restore();
+  g.save();
+  ring(); g.clip();
+  g.drawImage(state.photo, (sx - half) * k, (sy - half) * k, R * k, R * k, cx - R, cy - R, 2 * R, 2 * R);
+  g.restore();
+  ring(); g.lineWidth = 9; g.strokeStyle = "#f5f6f3"; g.stroke();
+  g.beginPath(); g.arc(cx, cy, R + 5, 0, 2 * Math.PI); g.lineWidth = 1.5; g.strokeStyle = "rgb(27 34 29 / .55)"; g.stroke();
+}
+
+/** The lens moves once, from the middle to the spot, when a new photo is checked. */
+function slide() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const mine = ticket, start = performance.now();
+  state.slide = 0;
+  const step = (now) => {
+    if (mine !== ticket) return;
+    const p = Math.min(1, Math.max(0, now - start) / 450);
+    state.slide = 1 - (1 - p) ** 3;
+    draw();
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function draw() {
   const c = $("#view"), g = c.getContext("2d"), S = c.width, G = info.grid, p = S / G;
   if (!state.photo) return;
@@ -69,13 +113,14 @@ function draw() {
   if (!blocked && (state.view === "cam" || state.view === "attention")) {
     // a spotlight: patches that did not matter are darkened, the rest keep their real colour
     const small = el("canvas", { width: G, height: G }), sg = small.getContext("2d"), d = sg.createImageData(G, G);
-    light().forEach((v, i) => { d.data[4 * i + 1] = 18; d.data[4 * i + 2] = 10; d.data[4 * i + 3] = 205 * (1 - v); });
+    light().forEach((v, i) => { d.data[4 * i + 1] = 18; d.data[4 * i + 2] = 10; d.data[4 * i + 3] = 135 * (1 - v); });
     sg.putImageData(d, 0, 0);
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
     g.drawImage(small, 0, 0, S, S);
+    if (state.view === "attention") lens(g, S);
   }
   if (!blocked && state.view === "experts") {
-    g.font = `700 ${p * 0.42}px "Segoe UI", Roboto, sans-serif`;
+    g.font = `600 ${p * 0.42}px "Anek Telugu", sans-serif`;
     g.textAlign = "center"; g.textBaseline = "middle";
     for (let i = 0; i < G * G; i++) {
       const e = expertOf(state.layer, i), x = (i % G) * p, y = Math.floor(i / G) * p;
@@ -130,16 +175,19 @@ const show = () => { draw(); explain(); result(); };
 let ticket = 0;
 async function check(source, w, h, truth = null) {
   const mine = ++ticket, side = Math.min(w, h);
-  const c = el("canvas", { width: 720, height: 720 }), g = c.getContext("2d");
+  const size = Math.min(1440, Math.max(720, side));                // sharp enough for the lens
+  const c = el("canvas", { width: size, height: size }), g = c.getContext("2d");
   g.imageSmoothingQuality = "high";
-  g.fillStyle = "#fff"; g.fillRect(0, 0, 720, 720);
-  g.drawImage(source, (w - side) / 2, (h - side) / 2, side, side, 0, 0, 720, 720);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, size, size);
+  g.drawImage(source, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
   const out = await analyse(prepare(source, w, h));
   if (mine !== ticket) return;                                  // a newer photo was chosen meanwhile
   Object.assign(state, { photo: c, truth, out, cell: null });
   state.message = out.leaf < info.leaf_min ? "noLeaf" : out.probs[out.order[0]] < info.sure_min ? "unsure" : null;
   $("#wait").hidden = true;
+  state.slide = 1;
   show();
+  if (!state.message && state.view === "attention") slide();
 }
 
 async function fromFile(input) {
@@ -258,6 +306,7 @@ async function start() {
     model = m;
     $("#samples").append(...list.map(sampleButton));
     sampleNames();
+    if (document.fonts) document.fonts.ready.then(() => state.out && draw());
     results = await getJSON("model/results.json").catch(() => null);
     project();
     $("#samples button").click();

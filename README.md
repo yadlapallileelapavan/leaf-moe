@@ -4,11 +4,11 @@ Project 58 by Yadlapallii Leelapavan, Roll No 23ME1A42D1, Ramachandra College of
 
 There are two parts:
 
-1. **Leaf app.** Finds nine tomato leaf diseases, or a healthy leaf, from a photo, on the phone itself. It shows where the model
+1. **LeafScope, the leaf app.** Finds nine tomato leaf diseases, or a healthy leaf, from a photo, on the phone itself. It shows where the model
    looked and which expert handled each part. This is the version for the full project title.
 2. **Digits study.** The first, smaller version. The report, the slides and the scripts that build them describe this part only and are not in the online copy yet.
 
-# Leaf app
+# LeafScope
 
 A large teacher runs all four experts on every patch of the photo. A small student runs one expert per patch.
 The student learns the teacher's answers and also which expert the teacher prefers.

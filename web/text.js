@@ -1,14 +1,14 @@
 // Every word on screen, in both languages. Disease order must match model/info.json.
 const TEXT = {
   te: {
-    other: "English", navCheck: "ఆకు చూడండి", navSpeed: "వేగం", navProject: "ప్రాజెక్ట్",
+    other: "English", navCheck: "చూడండి", navSpeed: "వేగం", navProject: "ప్రాజెక్ట్",
     loading: "మోడల్ లోడ్ అవుతోంది…", take: "ఫోటో తీయండి", pick: "గ్యాలరీ నుంచి",
     tip: "ఒకే టమాటా ఆకు, దగ్గరగా, మంచి వెలుతురులో. ఫోటో మధ్య భాగాన్ని చూస్తుంది.",
-    samples: "లేదా ఈ ఆకుల్లో ఒకటి చూడండి",
+    samples: "నమూనా ఆకులు",
     viewPhoto: "ఫోటో", viewCam: "కారణం", viewAttention: "దృష్టి", viewExperts: "నిపుణులు",
     notePhoto: "మోడల్ చూసిన ఫోటో ఇదే. ఎక్కడ చూసిందో తెలుసుకోవడానికి “దృష్టి” నొక్కండి.",
     noteCam: (d) => `“${d}” వైపు మొగ్గు చూపిన భాగాలు వెలుగులో ఉన్నాయి. ఇది “దృష్టి” కంటే ముతకగా ఉంటుంది. (Grad-CAM)`,
-    noteAttention: "నిర్ణయం వైపు ఎక్కువ సమాచారం పంపిన భాగాలు వెలుగులో ఉన్నాయి. (Attention rollout)",
+    noteAttention: "మోడల్ ఎక్కువగా చూసిన చోట భూతద్దం ఉంది. చీకటి భాగాలను తక్కువ చూసింది. (Attention rollout)",
     noteExperts: "ఫోటోలో 144 ముక్కలు ఉంటాయి. ప్రతి ముక్కను నలుగురు నిపుణుల్లో ఒక్కరే చూస్తారు. ఒక ముక్కను తాకండి.",
     layer: "పొర", cell: (e, p) => `ఈ ముక్కను నిపుణుడు ${e} చూశారు (${p}%).`,
     sure: (p) => `${p}% నమ్మకం`, unsureTitle: "ఖచ్చితంగా చెప్పలేను",
@@ -21,20 +21,20 @@ const TEXT = {
     failed: "మోడల్ లోడ్ కాలేదు. ఇంటర్నెట్ ఉన్నప్పుడు పేజీని మళ్లీ తెరవండి.",
     truth: (d) => `ఈ నమూనా ఫోటో అసలు పేరు: ${d}`,
     speedTitle: "ఈ పరికరంలో వేగం", speedIntro: "మూడు మోడళ్లు ఇదే పరికరంలో ఒక్కొక్కటి 100 సార్లు నడుస్తాయి. సుమారు అర నిమిషం పడుతుంది.",
-    speedRun: "కొలవడం మొదలుపెట్టండి", speedBusy: (n) => `${n} నడుస్తోంది…`, speedDone: "పూర్తయింది.", speedCopy: "ఫలితాలు కాపీ చేయండి", copied: "కాపీ అయింది",
+    speedRun: "కొలవడం మొదలుపెట్టండి", speedBusy: (n) => `${n} నడుస్తోంది…`, speedDone: "పూర్తయింది", speedCopy: "ఫలితాలు కాపీ చేయండి", copied: "కాపీ అయింది",
     model: "మోడల్", typical: "మధ్య సమయం", slow: "95% లోపు", file: "ఫైల్",
     names: { student: "చిన్న మోడల్ (ఒక నిపుణుడు)", dense: "నిపుణులు లేని చిన్న మోడల్", teacher: "పెద్ద మోడల్ (టీచర్)" },
     projectTitle: "ప్రాజెక్ట్ గురించి",
   },
   en: {
-    other: "తెలుగు", navCheck: "Check a leaf", navSpeed: "Speed", navProject: "Project",
+    other: "తెలుగు", navCheck: "Check", navSpeed: "Speed", navProject: "Project",
     loading: "Loading the model…", take: "Take a photo", pick: "From gallery",
     tip: "One tomato leaf, close up, in good light. The middle of the photo is used.",
-    samples: "Or look at one of these leaves",
+    samples: "Sample leaves",
     viewPhoto: "Photo", viewCam: "Reason", viewAttention: "Attention", viewExperts: "Experts",
     notePhoto: "This is the photo the model saw. Tap Attention to see where it looked.",
     noteCam: (d) => `The lit parts pushed the answer towards “${d}”. This map is rougher than Attention. (Grad-CAM)`,
-    noteAttention: "The lit parts sent the most information to the decision. (Attention rollout)",
+    noteAttention: "The lens is on the spot the model looked at most. Darker parts counted less. (Attention rollout)",
     noteExperts: "The photo is cut into 144 patches. Only one of four experts looks at each patch. Tap a patch.",
     layer: "Layer", cell: (e, p) => `Expert ${e} handled this patch (${p}%).`,
     sure: (p) => `${p}% confident`, unsureTitle: "I cannot say for sure",
@@ -47,7 +47,7 @@ const TEXT = {
     failed: "The model did not load. Open the page again when you have internet.",
     truth: (d) => `Correct answer for this sample: ${d}`,
     speedTitle: "Speed on this device", speedIntro: "Three models each run 100 times on this device. It takes about half a minute.",
-    speedRun: "Start measuring", speedBusy: (n) => `Running: ${n}`, speedDone: "Finished.", speedCopy: "Copy the results", copied: "Copied",
+    speedRun: "Start measuring", speedBusy: (n) => `Running: ${n}`, speedDone: "Finished", speedCopy: "Copy the results", copied: "Copied",
     model: "Model", typical: "Typical", slow: "95% within", file: "File",
     names: { student: "Sparse student (one expert)", dense: "Small model without experts", teacher: "Large teacher" },
     projectTitle: "About the project",
@@ -97,6 +97,11 @@ const projectTable = (r, info, k, heads) => {
   return `<div class="scroll"><table><thead><tr>${heads.map((h, i) => `<th class="${i ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 };
 const pc = (v) => Math.round(100 * v);
+/** Accuracy with and without the teacher, as bars that start at zero. */
+const gain = (r, few, all, without, with_) => {
+  const row = (n, name, own) => { const v = r.models[n].acc.mean; return `<div class="row${own ? " with" : ""}"><span>${name}</span><span class="track"><i style="--v:${v.toFixed(4)}"></i><b>${(100 * v).toFixed(1)}%</b></span></div>`; };
+  return `<div class="gain"><div><h3>${few}</h3>${row("few_moe", without)}${row("few_moe_full", with_, true)}</div><div><h3>${all}</h3>${row("moe", without)}${row("moe_full", with_, true)}</div></div>`;
+};
 const PROJECT = {
   te: (r, i) => `
 <p>టమాటా ఆకు ఫోటోను ఫోన్‌లోనే పరీక్షించే చిన్న మోడల్ ఇది. పెద్ద “టీచర్” మోడల్ నుంచి నేర్చుకుంది.</p>
@@ -105,6 +110,9 @@ const PROJECT = {
 <p>శిక్షణలో టీచర్ రెండు విషయాలు నేర్పుతుంది: సమాధానం ఏమిటి, ఏ ముక్కను ఏ నిపుణుడికి పంపాలి. దీన్ని knowledge distillation అంటారు.</p>
 <h2>ఫలితాలు</h2>
 <p>శిక్షణలో లేని ${r.sizes.test} ఫోటోలపై కొలిచాం. ఒకే ఆకువి అని తెలిసిన, లేదా అనిపించిన ఫోటోలను శిక్షణకు, పరీక్షకు విడదీయలేదు.</p>
+${gain(r, "10% ఫోటోలకే పేర్లు తెలిసినప్పుడు", "అన్ని ఫోటోల పేర్లు తెలిసినప్పుడు", "టీచర్ లేకుండా", "టీచర్‌తో")}
+<p>టీచర్ సాయం పేర్లు తక్కువగా ఉన్నప్పుడే ఎక్కువ. కానీ టీచర్ మాత్రం అన్ని పేర్లతో నేర్చుకుంది. చిన్న మోడళ్లవి మూడు శిక్షణల సగటు.</p>
+<h2>అన్ని మోడళ్లు</h2>
 ${projectTable(r, i, 0, ["మోడల్", "సరైనవి", "కొత్త నేపథ్యం", "పని (మిలియన్)"])}
 <p>“కొత్త నేపథ్యం” అంటే ఆకు వెనుక భాగాన్ని వేరే ఫోటోతో మార్చి చేసిన పరీక్ష.</p>
 <h2>కారణం నమ్మదగినదేనా?</h2>
@@ -122,6 +130,9 @@ ${projectTable(r, i, 0, ["మోడల్", "సరైనవి", "కొత్�
 <p>During training the teacher passes on two things: what the answer is, and which expert should handle each patch. This is knowledge distillation.</p>
 <h2>Results</h2>
 <p>Measured on ${r.sizes.test} photos that were not used in training. Photos known or likely to show the same leaf were kept on one side of the split.</p>
+${gain(r, "Only 10% of photos labelled", "All photos labelled", "No teacher", "With teacher")}
+<p>The teacher helps most when few photos are labelled. The teacher itself learned from all the labels. Small models are averages of three training runs.</p>
+<h2>All models</h2>
 ${projectTable(r, i, 1, ["Model", "Correct", "New background", "Work (million)"])}
 <p>“New background” is a test where everything behind the leaf was replaced with another photo.</p>
 <h2>Can the reason be trusted?</h2>

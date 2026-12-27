@@ -63,7 +63,7 @@ try {
   ok("model loads and answers", await until("typeof state !== 'undefined' && !!state.out && document.querySelector('#wait').hidden"), await run("state.out ? state.out.ms.toFixed(1) + ' ms' : document.querySelector('#wait').textContent"));
   ok("starts in Telugu", (await run("document.documentElement.lang")) === "te");
   ok("ten sample photos", (await run("document.querySelectorAll('#samples button').length")) === 10);
-  for (const v of ["cam", "experts", "attention", "photo"]) { await view(v); await shot("phone-te-" + v, v === "cam"); }
+  for (const v of ["cam", "experts", "attention", "photo"]) { await view(v); await sleep(250); await shot("phone-te-" + v); }
   await view("experts");
   await run("(() => { const c = document.querySelector('#view'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', {clientX: r.left + r.width * 0.54, clientY: r.top + r.height * 0.54, bubbles: true})); document.querySelectorAll('.layers button')[2].click(); })()");
   ok("tapping a patch names its expert", (await run("state.cell")) === 78 && (await run("state.layer")) === 2);
@@ -77,6 +77,8 @@ try {
   await run("document.querySelector('#lang').click()");
   ok("same in Telugu at 320 px", await fits());
   await shot("small-phone-te");
+  await size(360, 740, true);
+  ok("no sideways scrolling on a 360 px phone", await fits());
 
   // the same photo through the file button must give the same answer as the sample button
   const list = JSON.parse(readFileSync(join(root, "samples/list.json"))), doc = await send("DOM.getDocument");
@@ -100,7 +102,7 @@ try {
   await shot("phone-te-speed");
   await size(1280, 800, false);
   await run("document.querySelector('#lang').click(); location.hash = 'check'; document.querySelector('#samples button').click()"); await sleep(600);
-  await view("cam"); await shot("desktop-en");
+  await view("attention"); await sleep(600); await shot("desktop-en");
 
   ok("nothing left this computer", notes.every((r) => r.url.startsWith(site) && r.method === "GET"), `${notes.length} requests, all to the app itself`);
   await until("navigator.serviceWorker.controller !== null || navigator.serviceWorker.ready.then(() => true)", 20000);

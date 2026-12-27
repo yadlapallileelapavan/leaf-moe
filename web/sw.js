@@ -1,6 +1,6 @@
 // Keeps the app working without internet. Large files that never change come from the cache first.
-const CACHE = "aaku-1";
-const CORE = ["./", "index.html", "style.css", "text.js", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png",
+const CACHE = "leafscope-2";
+const CORE = ["./", "index.html", "style.css", "fonts/anek-telugu.woff", "text.js", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png",
   "vendor/ort.wasm.min.js", "vendor/ort-wasm-simd-threaded.mjs", "vendor/ort-wasm-simd-threaded.wasm",
   "model/leaf.onnx", "model/student.onnx", "model/dense.onnx", "model/teacher.onnx", "model/info.json", "model/results.json", "samples/list.json"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then(async (c) => {
