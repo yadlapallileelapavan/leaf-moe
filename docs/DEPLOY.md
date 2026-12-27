@@ -8,16 +8,17 @@ Double-click `run_leaf_app.bat`. The app opens at http://localhost:8058.
 2. Type the address it shows into the phone's browser.
 3. Tap "Take a photo". The phone does the work; the photo is not uploaded.
 
-Over plain Wi-Fi the app needs the computer to stay on. Installing it and using it offline needs step 3,
+Over plain Wi-Fi the app needs the computer to stay on. Installing it and using it offline needs the address in step 3,
 because browsers allow that only on secure (https) addresses.
 
 ## 3. Online, with GitHub Pages (free)
-Nothing has been uploaded yet. When the GitHub account is ready:
-1. Create an empty public repository.
-2. Push this folder to its `main` branch.
-3. In the repository, open Settings, then Pages, and set Source to "GitHub Actions".
-4. Open the Actions tab and wait for "Publish the leaf app" to turn green. If it ran before step 3, run it again.
-5. Open the address it shows on a phone, then choose "Add to Home screen". It now also works without internet.
+The app is at https://yadlapallileelapavan.github.io/leaf-moe/
+
+1. Open that address on a phone.
+2. Choose "Add to Home screen" in the browser menu. After the first full load it also works without internet.
+
+Every push to `main` puts the new version online. The Actions tab shows whether it worked.
+When files in `web` change, also raise the number in `CACHE` in `web/sw.js`, so phones that saved the app fetch the new version.
 
 ## 4. On a Raspberry Pi 4/5 or Jetson Nano
 A 64-bit system is needed.

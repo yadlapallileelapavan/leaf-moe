@@ -13,7 +13,11 @@ There are two parts:
 A large teacher runs all four experts on every patch of the photo. A small student runs one expert per patch.
 The student learns the teacher's answers and also which expert the teacher prefers.
 
-## Run it
+## Try it
+
+Online: https://yadlapallileelapavan.github.io/leaf-moe/
+
+## Run it on your own computer
 
     pip install -r requirements.txt
 
